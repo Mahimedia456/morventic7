@@ -1,3 +1,4 @@
+import { MotionController, MotionButton, TradeRoutes } from "./Experience";
 import { Legal } from "./Legal";
 import React, { useState } from "react";
 import {
@@ -712,6 +713,7 @@ function Content({ ctx }) {
     return (
       <>
         <section className="home-hero">
+          <div className="hero-motion-detail" aria-hidden="true"><span/><span/><span/></div>
           <div className="hero-texture" />
           <div className="hero-hardware" />
           <div className="hero-noise" />
@@ -730,6 +732,7 @@ function Content({ ctx }) {
                 </Button>
               </div>
             </div>
+            <MotionButton lang={lang}/>
           </div>
         </section>
         <div className="ticker-band" aria-hidden="true">
@@ -745,6 +748,7 @@ function Content({ ctx }) {
         <Trade ctx={ctx} />
         <Catalog ctx={ctx} ids={categoryData.map((c) => c.id)} />
         <ServicesCarousel lang={lang} />
+        <TradeRoutes lang={lang}/>
         <Story ctx={ctx} />
         <Process t={t} />
         {faq}
@@ -826,6 +830,7 @@ export function App({ path }) {
   const ctx = resolve(path);
   return (
     <>
+      <MotionController/>
       <Header lang={ctx.lang} page={ctx.page} id={ctx.id} />
       <main>
         <Content ctx={ctx} />
