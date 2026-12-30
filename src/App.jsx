@@ -1,3 +1,5 @@
+import { normalizeRoute } from "./routes";
+import { ContactDetails, PurchasingSources, Conditions, Benefits } from "./CompanyDetails";
 import { Showcase } from "./Slider";
 import { MotionController, TradeRoutes } from "./Experience";
 import { Legal } from "./Legal";
@@ -147,6 +149,7 @@ export const routes = languages.flatMap((lang) => [
   ...businessServices.map((s) => url(lang, "services", s.id)),
 ]);
 export function resolve(path) {
+  path = normalizeRoute(path);
   const [locale, k, slug] = path.split("/").filter(Boolean);
   const lang = languages.includes(locale) ? locale : "de",
     t = copy[lang],
@@ -491,25 +494,7 @@ function Enquire({ ctx, sid = "" }) {
               </li>
             ))}
           </ul>
-          <a className="direct" href={"mailto:" + email}>
-            <Mail size={19} />
-            {email}
-          </a>
-          <a className="direct" href={"mailto:" + secondEmail}>
-            <Mail size={19} />
-            {secondEmail}
-          </a>
-          {whatsapp && (
-            <a
-              className="direct"
-              href={whatsapp}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <MessageCircle size={19} />
-              WhatsApp <ArrowUpRight size={15} />
-            </a>
-          )}
+          <ContactDetails lang={lang} />
         </div>
         <InquiryForm
           t={t}
@@ -739,9 +724,8 @@ function Content({ ctx }) {
         <Catalog ctx={ctx} ids={categoryData.map((c) => c.id)} />
         <ServicesCarousel lang={lang} />
         <TradeRoutes lang={lang} />
-        <Story ctx={ctx} />
-        <Process t={t} />
-        {faq}
+        <Benefits lang={lang} />
+        <Conditions lang={lang} />
         {end}
       </>
     );
@@ -750,10 +734,9 @@ function Content({ ctx }) {
       <>
         <Hero ctx={ctx} anchor="company" />
         <Story ctx={ctx} />
-        <Trade ctx={ctx} />
-        <Process t={t} />
-        <Directory ctx={ctx} ids={["leasing", "office", "export"]} />
-        {faq}
+        <PurchasingSources lang={lang} />
+        <Benefits lang={lang} />
+        <Conditions lang={lang} />
         {end}
       </>
     );
@@ -771,6 +754,7 @@ function Content({ ctx }) {
       <>
         <Hero ctx={ctx} anchor="enquiry" />
         <ProductOverview product={product} lang={lang} />
+        <Conditions lang={lang} />
         <Process t={t} />
         <Catalog
           ctx={ctx}
@@ -786,6 +770,7 @@ function Content({ ctx }) {
       <>
         <Hero ctx={ctx} anchor="catalog" />
         <Catalog ctx={ctx} />
+        <Conditions lang={lang} />
         <Trade ctx={ctx} />
         <Process t={t} />
         {faq}
@@ -798,6 +783,8 @@ function Content({ ctx }) {
       <>
         <Hero ctx={ctx} anchor="enquiry" />
         <Brief ctx={ctx} sid={sid} />
+        {sid === "purchase" && <PurchasingSources lang={lang} />}
+        {["purchase","sales","collection","export"].includes(sid) && <Conditions lang={lang} />}
         {sid === "export" && <TradeRoutes lang={lang} detail />}
         {trading ? <Stock ctx={ctx} /> : <Guide ctx={ctx} sid={sid} />}
         <Catalog ctx={ctx} ids={focus[sid]} />

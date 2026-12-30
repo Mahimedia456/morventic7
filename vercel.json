@@ -16,5 +16,207 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/de",
+      "permanent": true
+    },
+    {
+      "source": "/de/products/cpus",
+      "destination": "/de/products/cpu",
+      "permanent": true
+    },
+    {
+      "source": "/de/products/prozessoren",
+      "destination": "/de/products/cpu",
+      "permanent": true
+    },
+    {
+      "source": "/de/products/business-notebooks",
+      "destination": "/de/products/laptops",
+      "permanent": true
+    },
+    {
+      "source": "/de/products/notebooks",
+      "destination": "/de/products/laptops",
+      "permanent": true
+    },
+    {
+      "source": "/de/services/collection",
+      "destination": "/de/services/it-hardware-abholung",
+      "permanent": true
+    },
+    {
+      "source": "/de/services/abholung",
+      "destination": "/de/services/it-hardware-abholung",
+      "permanent": true
+    },
+    {
+      "source": "/de/services/erasure",
+      "destination": "/de/services/datenloeschung-loeschzertifikat",
+      "permanent": true
+    },
+    {
+      "source": "/de/services/datenloeschung",
+      "destination": "/de/services/datenloeschung-loeschzertifikat",
+      "permanent": true
+    },
+    {
+      "source": "/de/services/datenloeschung-mit-loeschzertifikat",
+      "destination": "/de/services/datenloeschung-loeschzertifikat",
+      "permanent": true
+    },
+    {
+      "source": "/de/services/export",
+      "destination": "/de/services/it-hardware-export",
+      "permanent": true
+    },
+    {
+      "source": "/de/abholung",
+      "destination": "/de/services/it-hardware-abholung",
+      "permanent": true
+    },
+    {
+      "source": "/de/datenloeschung",
+      "destination": "/de/services/datenloeschung-loeschzertifikat",
+      "permanent": true
+    },
+    {
+      "source": "/de/export",
+      "destination": "/de/services/it-hardware-export",
+      "permanent": true
+    },
+    {
+      "source": "/en/products/cpus",
+      "destination": "/en/products/cpu",
+      "permanent": true
+    },
+    {
+      "source": "/en/products/prozessoren",
+      "destination": "/en/products/cpu",
+      "permanent": true
+    },
+    {
+      "source": "/en/products/business-notebooks",
+      "destination": "/en/products/laptops",
+      "permanent": true
+    },
+    {
+      "source": "/en/products/notebooks",
+      "destination": "/en/products/laptops",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/collection",
+      "destination": "/en/services/it-hardware-abholung",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/abholung",
+      "destination": "/en/services/it-hardware-abholung",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/erasure",
+      "destination": "/en/services/datenloeschung-loeschzertifikat",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/datenloeschung",
+      "destination": "/en/services/datenloeschung-loeschzertifikat",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/datenloeschung-mit-loeschzertifikat",
+      "destination": "/en/services/datenloeschung-loeschzertifikat",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/export",
+      "destination": "/en/services/it-hardware-export",
+      "permanent": true
+    },
+    {
+      "source": "/en/abholung",
+      "destination": "/en/services/it-hardware-abholung",
+      "permanent": true
+    },
+    {
+      "source": "/en/datenloeschung",
+      "destination": "/en/services/datenloeschung-loeschzertifikat",
+      "permanent": true
+    },
+    {
+      "source": "/en/export",
+      "destination": "/en/services/it-hardware-export",
+      "permanent": true
+    },
+    {
+      "source": "/zh/products/cpus",
+      "destination": "/zh/products/cpu",
+      "permanent": true
+    },
+    {
+      "source": "/zh/products/prozessoren",
+      "destination": "/zh/products/cpu",
+      "permanent": true
+    },
+    {
+      "source": "/zh/products/business-notebooks",
+      "destination": "/zh/products/laptops",
+      "permanent": true
+    },
+    {
+      "source": "/zh/products/notebooks",
+      "destination": "/zh/products/laptops",
+      "permanent": true
+    },
+    {
+      "source": "/zh/services/collection",
+      "destination": "/zh/services/it-hardware-abholung",
+      "permanent": true
+    },
+    {
+      "source": "/zh/services/abholung",
+      "destination": "/zh/services/it-hardware-abholung",
+      "permanent": true
+    },
+    {
+      "source": "/zh/services/erasure",
+      "destination": "/zh/services/datenloeschung-loeschzertifikat",
+      "permanent": true
+    },
+    {
+      "source": "/zh/services/datenloeschung",
+      "destination": "/zh/services/datenloeschung-loeschzertifikat",
+      "permanent": true
+    },
+    {
+      "source": "/zh/services/datenloeschung-mit-loeschzertifikat",
+      "destination": "/zh/services/datenloeschung-loeschzertifikat",
+      "permanent": true
+    },
+    {
+      "source": "/zh/services/export",
+      "destination": "/zh/services/it-hardware-export",
+      "permanent": true
+    },
+    {
+      "source": "/zh/abholung",
+      "destination": "/zh/services/it-hardware-abholung",
+      "permanent": true
+    },
+    {
+      "source": "/zh/datenloeschung",
+      "destination": "/zh/services/datenloeschung-loeschzertifikat",
+      "permanent": true
+    },
+    {
+      "source": "/zh/export",
+      "destination": "/zh/services/it-hardware-export",
+      "permanent": true
+    }
   ]
 }

@@ -1,3 +1,4 @@
+import { normalizeRoute } from "./routes";
 import React from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import "@fontsource-variable/dm-sans";
@@ -8,7 +9,8 @@ import "./enterprise.css";
 import "./final.css";
 import "./brand-theme.css";
 import { App, resolve } from "./App";
-const path = location.pathname;
+const path = normalizeRoute(location.pathname);
+if (path !== location.pathname.replace(/\/+$/, "")) history.replaceState(null, "", path + location.search + location.hash);
 const ctx = resolve(path);
 document.documentElement.lang = ctx.lang === "zh" ? "zh-Hant" : ctx.lang;
 document.title = ctx.seo;

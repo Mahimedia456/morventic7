@@ -167,3 +167,93 @@ html[data-motion="off"] .route-art .earth-map-track {
  .ending-section:before{width:52vw;height:125px;right:-5%;top:auto;bottom:0;transform:none;opacity:.08}
  .service-detail-hero:after{width:48vw;height:120px;bottom:0;opacity:.05}
 }
+
+/* Business contact and trading information */
+.business-contact{display:grid;gap:10px;min-width:0;margin:20px 0}
+.business-contact a,.business-address{display:flex;gap:9px;align-items:flex-start;overflow-wrap:anywhere}
+.business-contact svg{flex:none;color:var(--green);margin-top:3px}
+.business-contact p{margin:0;line-height:1.65;font-size:14px}
+.business-contact a{font-size:14px;line-height:1.6}
+.business-contact a:hover{text-decoration:underline}
+.footer .business-contact a,.footer .business-contact p{color:#e0eee0;font-size:13px}
+.footer .business-contact svg{color:#9ae19a}
+.warehouse-note,.form-warehouse-note{border-left:3px solid var(--green);padding:10px 12px;background:#eaf3e8;color:#254325;font-size:13px;line-height:1.6}
+.footer .warehouse-note{background:#ffffff0b;color:#dbe9d9}
+.company-info{background:#f4f7f3}
+.company-info h2{font:800 clamp(36px,4.8vw,62px)/1.02 var(--display);margin:0 0 30px;color:#161d16}
+.company-info .source-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 20px;margin:0}
+.source-grid li{display:flex;align-items:center;gap:11px;padding:17px 0;border-bottom:1px solid #cbd8ca;font-weight:650;min-width:0}
+.source-grid svg,.company-card-grid svg{color:var(--green);flex:none}
+.company-conditions{background:white}
+.company-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:24px}
+.company-card-grid article{border:1px solid #d3dfd2;padding:24px;background:#fff;min-width:0}
+.company-card-grid h3{font:700 30px/1.05 var(--display);margin:16px 0 14px}
+.company-card-grid p{margin:0;font-size:15px;line-height:1.65;color:#344334}
+.benefits-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.company-info .source-grid,.company-card-grid,.benefits-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.company-info .source-grid,.company-card-grid,.benefits-grid{grid-template-columns:minmax(0,1fr)}.company-card-grid article{padding:18px}}
+
+/* Compact footer: navigation first, contact and logistics in a separate row. */
+.footer{background:#101610;color:#e8eee7}
+.footer .footer-upper{grid-template-columns:minmax(0,1.18fr) minmax(0,.77fr) minmax(0,1fr) minmax(0,1.12fr);gap:clamp(20px,3vw,44px);padding:44px 0 30px;align-items:start;border-bottom:1px solid #ffffff25}
+.footer .footer-upper>div{min-width:0}
+.footer .footer-about .footer-logo-link{width:300px!important;max-width:100%;margin:0}
+.footer .footer-about p{font-size:13px;line-height:1.65;max-width:290px;margin:17px 0}
+.footer .footer-about .footer-brand-cta{width:auto;display:inline-flex;gap:9px;align-items:center;color:#a2dfa0;font-size:13px;font-weight:700}
+.footer .footer-col h3{font:700 21px/1.15 var(--display);margin:0 0 14px}
+.footer .footer-col>a{font-size:13px;line-height:1.45;margin:0 0 7px;color:#c1cec0;overflow-wrap:anywhere}
+.footer .footer-col>a:hover,.footer .footer-contact-strip a:hover{color:#a2dfa0;text-decoration:underline}
+.footer-contact-strip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.98fr) minmax(0,1.2fr);gap:clamp(16px,3vw,40px);padding:24px 0;border-bottom:1px solid #ffffff25}
+.footer-contact-strip>div{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.footer-contact-strip h3{color:#e6ece3;font:700 17px/1.25 var(--display);margin:0 0 5px}
+.footer-contact-strip address,.footer-contact-strip p,.footer-contact-strip a{font:400 13px/1.5 var(--font);font-style:normal;overflow-wrap:anywhere;color:#c1cec0;margin:0}
+.footer-contact-strip .footer-whatsapp{color:#a2dfa0;display:inline-flex;align-items:center;gap:5px}
+.footer .footer-bottom{padding:17px 0;line-height:1.55}
+.legal{max-width:980px}
+.legal article{padding:25px 0}
+.legal article p{font-size:15px;line-height:1.75;color:#394438;max-width:86ch;white-space:normal;margin:9px 0}
+.legal article a{color:#226b20;text-decoration:underline;text-underline-offset:3px}
+.legal-contact-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:36px;background:#f2f6f0;border:1px solid #dce6da;padding:25px 28px;margin-top:20px}
+.legal-contact-grid h3{font:700 21px/1.2 var(--display);margin:0 0 12px;color:#152314}
+.legal-contact-grid address{font-style:normal;font-size:15px;line-height:1.7;color:#354334}
+.legal-contact-list{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 18px;font-size:14px;line-height:1.5;margin:0}
+.legal-contact-list dt{font-weight:600;color:#344834}
+.legal-contact-list dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.legal-contact-list dd a{display:inline-block}
+.legal-contact-list dd a+a{display:block}
+.legal-contact-list .legal-whatsapp{font-size:12px;margin-top:2px}
+@media(max-width:1050px){
+ .footer .footer-upper{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:25px 35px}
+ .footer-contact-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 35px}
+}
+@media(max-width:560px){
+ .footer .footer-upper{grid-template-columns:repeat(2,minmax(0,1fr));padding:30px 0 22px;gap:20px 14px}
+ .footer .footer-about{grid-column:1/-1}
+ .footer .footer-about .footer-logo-link{width:270px!important}
+ .footer .footer-about p{margin:10px 0}
+ .footer .footer-col h3{font-size:19px;margin-bottom:10px}
+ .footer .footer-col>a{font-size:12px;margin-bottom:6px}
+ .footer .footer-col:last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+ .footer .footer-col:last-child h3{grid-column:1/-1;margin-bottom:3px}
+ .footer .footer-col:last-child>a{margin:0}
+ .footer-contact-strip{grid-template-columns:minmax(0,1fr);padding:20px 0;gap:16px}
+ .footer-contact-strip>div{padding-bottom:12px;border-bottom:1px solid #ffffff15}
+ .footer-contact-strip>div:last-child{border-bottom:0;padding-bottom:0}
+ .footer .footer-bottom>div{justify-content:center;flex-wrap:wrap;gap:8px 15px}
+ .legal-contact-grid{grid-template-columns:1fr;gap:20px;padding:18px}
+ .legal-contact-list{grid-template-columns:minmax(0,1fr);gap:3px}
+ .legal-contact-list dd{margin-bottom:6px}
+}
+
+/* Preserve official product and protocol spelling, including NVMe. */
+.prod-code,.spec-chips span{text-transform:none}
+.footer-trading-strip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px 35px;border-bottom:1px solid #ffffff25;padding:16px 0}
+.footer-trading-strip h3{font:700 17px/1.25 var(--display);margin:0 0 5px;color:#e6ece3}
+.footer-trading-strip p{font-size:12px;line-height:1.5;color:#c1cec0;margin:3px 0 0}
+.footer-payment-methods{display:flex;flex-wrap:wrap;gap:5px 7px}
+.footer-payment-methods span{font-size:11px;line-height:1.4;font-weight:650;color:#e6ece3;border:1px solid #ffffff30;border-radius:3px;padding:5px 9px}
+@media(max-width:560px){.footer-trading-strip{grid-template-columns:1fr;gap:13px;padding:15px 0}}
+
+/* Keep legal links clear of the fixed contact buttons. */
+.footer .footer-bottom{padding-right:52px}
+@media(max-width:560px){.footer .footer-bottom{padding-right:35px}}

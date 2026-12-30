@@ -1,3 +1,4 @@
+import { contactCopy } from "./contact";
 import React, { useState, useRef } from "react";
 import { businessServices } from "./business";
 import { categoryData } from "./i18n";
@@ -17,7 +18,7 @@ export function InquiryForm({
     type: initialType,
     service: serviceId,
     company: "",
-    person: "",
+
     email: "",
     phone: "",
     category,
@@ -34,6 +35,7 @@ export function InquiryForm({
   const [error, setError] = useState("");
   const l = local(lang);
   const fileRef = useRef();
+  const busy = useRef(false);
   const [receipt, setReceipt] = useState("");
   const [invalidUpload, setInvalidUpload] = useState(false);
   const [drag, setDrag] = useState(false);
@@ -82,7 +84,6 @@ export function InquiryForm({
       form.logistics,
       form.certificate ? "Löschzertifikat / Erasure certificate requested" : "",
       `${t.company}: ${form.company}`,
-      `${t.person}: ${form.person}`,
       `${t.email}: ${form.email}`,
       `${t.phone}: ${form.phone}`,
       `${t.category}: ${cat}`,
@@ -93,16 +94,14 @@ export function InquiryForm({
     ].join("\n");
   };
   const emailDraft = () => {
-    const url = `mailto:${email}?subject=${encodeURIComponent("Morventic Remarketing - " + form.company)}&body=${encodeURIComponent(fallbackText())}`;
+    const url = `mailto:${email}?subject=${encodeURIComponent("Morventic Remarketing - " + (form.company || form.email))}&body=${encodeURIComponent(fallbackText())}`;
     window.location.href = url;
   };
   const onSubmit = async (e) => {
     e.preventDefault();
-    if (state === "sending" || invalidUpload) return;
+    if (busy.current || state === "sending" || state === "sent" || invalidUpload) return;
     setError("");
     if (
-      !form.company.trim() ||
-      !form.person.trim() ||
       !/^\S+@\S+\.\S+$/.test(form.email) ||
       !form.message.trim() ||
       !form.consent
@@ -113,6 +112,7 @@ export function InquiryForm({
     if (form.website) {
       return;
     }
+    busy.current = true;
     setState("sending");
     try {
       const attachments = await Promise.all(
@@ -140,7 +140,7 @@ export function InquiryForm({
           type: initialType,
           service: serviceId,
           company: "",
-          person: "",
+
           email: "",
           phone: "",
           category,
@@ -178,7 +178,7 @@ export function InquiryForm({
     } catch (ex) {
       setState("fallback");
       setError(t.serverError);
-    }
+    } finally { busy.current = false; }
   };
   return (
     <form className="inquiry-form reveal" onSubmit={onSubmit}>
@@ -215,24 +215,13 @@ export function InquiryForm({
             <b>01</b>
             {l("Kontaktdaten", "Contact details", "聯絡資訊")}
           </h3>
-          <label>
-            {t.company} *
+          <label className="field-full">
+            {t.company} {l("(optional)", "(optional)", "（選填）")}
             <input
-              required
               autoComplete="organization"
               value={form.company}
               onChange={(e) => update("company", e.target.value)}
               placeholder={t.company}
-            />
-          </label>
-          <label>
-            {t.person} *
-            <input
-              required
-              autoComplete="name"
-              value={form.person}
-              onChange={(e) => update("person", e.target.value)}
-              placeholder={t.person}
             />
           </label>
           <label>
@@ -302,6 +291,7 @@ export function InquiryForm({
               ))}
             </select>
           </label>
+          {(form.type === "sell" || form.type === "general") && <p className="field-full form-warehouse-note">{contactCopy[lang].warehouse}</p>}
           {serviceId && (
             <label className="field-full">
               {l(...planning[serviceId])}
@@ -452,7 +442,7 @@ export function InquiryForm({
       )}
       <div className="form-actions">
         <button
-          disabled={state === "sending" || invalidUpload}
+          disabled={state === "sending" || state === "sent" || invalidUpload}
           className="btn btn-green"
           type="submit"
         >

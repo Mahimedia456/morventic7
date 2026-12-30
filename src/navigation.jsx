@@ -12,13 +12,10 @@ import {
 import { categoryData, copy, languages } from "./i18n";
 import { businessServices, serviceSlugs, servicesPage } from "./business";
 import { serviceLabels } from "./serviceLabels";
-export const email = import.meta.env.VITE_BUSINESS_EMAIL || "info@morventic.de";
-export const secondEmail = "info@morventic.com";
-// Shared by the floating contact icon, navigation and enquiry pages.
-const number = "4917657998391";
-export const whatsapp = /^[1-9]\d{7,14}$/.test(number)
-  ? "https://wa.me/" + number
-  : null;
+import { contact, contactCopy } from "./contact";
+export const email = contact.emails[0];
+export const secondEmail = contact.emails[1];
+export const whatsapp = contact.whatsapp;
 export const nav = [
   "home",
   "about",
@@ -45,8 +42,8 @@ function Brand({ lang, footer }) {
       <img
         width="2071"
         height="523"
-        src={"/brand/" + lang + (footer ? "-footer" : "-header") + ".svg"}
-        alt="Morventic Remarketing"
+        src={"/brand/de" + (footer ? "-footer" : "-header") + ".svg"}
+        alt="Morventic Remarketing – An- und Verkauf gebrauchter IT-Hardware"
       />
     </a>
   );
@@ -293,7 +290,7 @@ export function Header({ lang, page, id }) {
 }
 export function Footer({ lang }) {
   const t = copy[lang],
-    l = local(lang);
+    l = local(lang), c = contactCopy[lang];
   return (
     <>
       <footer className="footer">
@@ -302,8 +299,7 @@ export function Footer({ lang }) {
             <div className="footer-about">
               <Brand lang={lang} footer />
               <p>{t.footerDesc}</p>
-              <a href={"mailto:" + email}>{email}</a>
-              <a href={"mailto:" + secondEmail}>{secondEmail}</a>
+              <a className="footer-brand-cta" href={url(lang, "contact")}>{l("Kontakt aufnehmen", "Get in touch", "聯絡我們")} <ArrowUpRight size={16} /></a>
             </div>
             <div className="footer-col">
               <h3>{t.footerNav}</h3>
@@ -323,6 +319,43 @@ export function Footer({ lang }) {
                 ))}
               </div>
             ))}
+          </div>
+          <div className="footer-contact-strip">
+            <div className="footer-contact-item">
+              <h3>{c.address}</h3>
+              <address>{contact.street}<br/>{contact.city}</address>
+              <p>{c.location}</p>
+            </div>
+            <div className="footer-contact-item">
+              <h3>{l("Telefon & WhatsApp", "Phone & WhatsApp", "電話與 WhatsApp")}</h3>
+              <a href={contact.phoneHref}>{c.phone}: {contact.phone}</a>
+              <a href={contact.mobileHref}>{l("Handy", "Mobile", "手機")}: {contact.mobile}</a>
+              <a className="footer-whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={15}/> {l("WhatsApp-Nachricht", "Chat on WhatsApp", "WhatsApp 聯絡")} <ArrowUpRight size={13}/></a>
+            </div>
+            <div className="footer-contact-item">
+              <h3>{l("E-Mail", "Email", "電子郵件")}</h3>
+              {contact.emails.map(m => <a key={m} href={"mailto:"+m}>{m}</a>)}
+            </div>
+            <div className="footer-contact-item footer-logistics">
+              <h3>{l("Abholung & Anlieferung", "Collection & delivery", "取件與交貨")}</h3>
+              <p>{c.appointment} {c.collection}</p>
+              <p>{l("Lageradresse für den Versand nach Absprache.","Warehouse shipping address provided by arrangement.","倉庫收貨地址經協商後提供。")}</p>
+            </div>
+          </div>
+          <div className="footer-trading-strip">
+            <div>
+              <h3>{l("Mindestabnahmemenge","Minimum purchase quantity","最低採購數量")}</h3>
+              <p>{l("In der Regel 10 Stück je Produktkategorie. Kleinere Mengen auf Anfrage.","Normally 10 units per product category. Smaller quantities on request.","每個產品類別通常為 10 件，較少數量可另行洽詢。")}</p>
+            </div>
+            <div>
+              <h3>{l("Zahlungsarten","Payment methods","付款方式")}</h3>
+              <div className="footer-payment-methods">
+                <span>PayPal</span>
+                <span>{l("Überweisung","Bank transfer","銀行轉帳")}</span>
+                <span>{l("Barzahlung nach Absprache","Cash by arrangement","現金付款需事先協商")}</span>
+              </div>
+              <p>{l("Internationale Zahlungsvereinbarungen nach Absprache.","Alternative international payment arrangements by agreement.","國際付款方式可事先協商。")}</p>
+            </div>
           </div>
           <div className="footer-bottom">
             <span>© {new Date().getFullYear()} Morventic Remarketing</span>

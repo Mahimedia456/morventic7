@@ -7,7 +7,6 @@ const fields = {
   quantity: "Quantity",
   condition: "Condition",
   company: "Company",
-  person: "Contact",
   email: "Reply address",
   phone: "Phone",
   logistics: "Logistics / scope",
@@ -114,7 +113,7 @@ export function buildMail(p, safe, { from, to }, reference) {
       " · " +
       String(p.service || p.category || "IT").slice(0, 35) +
       " | " +
-      p.company.slice(0, 75),
+      String(p.company?.trim() || p.email).slice(0, 75),
     text,
     html,
     attachments: safe.map((f) => ({
@@ -180,7 +179,7 @@ export default async function handler(req, res) {
     (p.attachments != null && !Array.isArray(p.attachments))
   )
     return res.status(400).json({ error: "Invalid fields" });
-  const required = ["company", "person", "email", "message"];
+  const required = ["email", "message"];
   if (
     required.some((k) => !String(p[k] ?? "").trim()) ||
     p.consent !== true ||

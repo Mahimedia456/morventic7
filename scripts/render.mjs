@@ -3,6 +3,7 @@ import { readFile, mkdir, writeFile } from "node:fs/promises";
 import React from "react";
 import { renderToString } from "react-dom/server";
 import { seoConfig } from "./seo-config.mjs";
+import { aliases } from "../src/routes.js";
 const server = await createServer({
   configFile: false,
   mode: "production",
@@ -64,7 +65,14 @@ try {
     if (!doc.includes("<main>")) throw Error("Root mismatch");
     await mkdir("dist" + path, { recursive: true });
     await writeFile("dist" + path + "/index.html", doc);
-    if (path === "/de") await writeFile("dist/index.html", doc);
+
+  }
+  // Fallback redirects for ordinary static hosting. Vercel uses HTTP redirects.
+  for (const [from,to] of Object.entries({"/":"/de",...aliases})) {
+    if (!seen.has(to)) throw Error("Invalid alias target " + to);
+    const folder = "dist" + (from === "/" ? "" : from);
+    await mkdir(folder,{recursive:true});
+    await writeFile(folder+"/index.html",'<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url='+escape(to)+'"><link rel="canonical" href="'+escape(site+to)+'"><title>Morventic Remarketing</title></head><body><a href="'+escape(to)+'">Morventic Remarketing</a></body></html>');
   }
   const entries = [...seen].filter(isIndexable).map(path => "<url><loc>" + escape(site + path) + "</loc></url>").join("");
   await writeFile("dist/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + entries + "</urlset>");

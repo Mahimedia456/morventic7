@@ -1,3 +1,4 @@
+import { normalizeRoute } from "./src/routes.js";
 import { existsSync } from "node:fs";
 import { defineConfig, loadEnv } from "vite";
 import handler from "./api/inquiry.js";
@@ -9,7 +10,15 @@ export default defineConfig(({ mode }) => {
     "VITE_BUSINESS_EMAIL",
   ])
     if (env[key]) process.env[key] = env[key];
+  function redirects(server) {
+    server.middlewares.use((req,res,next)=>{
+      const [pathname,query]=req.url.split("?"); const target=normalizeRoute(pathname);
+      if ((pathname === "/" || target !== pathname.replace(/\/+$/, "")) && (req.method === "GET" || req.method === "HEAD")) { res.statusCode=308;res.setHeader("Location",target+(query?"?"+query:""));res.end();return; }
+      next();
+    });
+  }
   function preview(server) {
+    redirects(server);
     server.middlewares.use((req, res, next) => {
       const [path, query] = req.url.split("?");
       if (/^\/(de|en|zh)(\/[a-z0-9-]+)*\/?$/.test(path)) {
@@ -54,7 +63,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       {
         name: "local-inquiry",
-        configureServer: connect,
+        configureServer(server) { redirects(server); connect(server); },
         configurePreviewServer: preview,
       },
     ],

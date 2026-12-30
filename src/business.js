@@ -90,9 +90,9 @@ export const businessServices = [
     id: "erasure",
     icon: "✓",
     title: {
-      de: "DATENLÖSCHUNG MIT ZERTIFIKAT",
-      en: "CERTIFIED DATA ERASURE ON REQUEST",
-      zh: "依需求提供認證資料清除",
+      de: "Datenlöschung mit Löschzertifikat auf Anfrage",
+      en: "Data erasure with deletion certificate on request",
+      zh: "資料刪除及按要求提供刪除證明",
     },
     short: {
       de: "Kontrollierte Datenlöschung mit Löschzertifikat auf Anfrage.",
@@ -558,7 +558,7 @@ export const serviceDetails = {
   },
   erasure: {
     de: {
-      title: "DATENLÖSCHUNG MIT LÖSCHZERTIFIKAT AUF ANFRAGE",
+      title: "Datenlöschung mit Löschzertifikat auf Anfrage",
       seo: "Datenlöschung Löschzertifikat IT-Hardware | Morventic Remarketing",
       intro:
         "Fordern Sie das Löschzertifikat vor der Übergabe an. Wir bestätigen den Umfang vorab und stellen den vereinbarten Nachweis nach der Löschung aus.",
@@ -584,7 +584,7 @@ export const serviceDetails = {
       formTitle: "Datenlöschung und Löschzertifikat anfragen",
     },
     en: {
-      title: "CERTIFIED DATA ERASURE ON REQUEST",
+      title: "Data erasure with deletion certificate on request",
       seo: "IT Hardware Data Erasure Certificate | Morventic Remarketing",
       intro:
         "Request a deletion certificate before handover. We confirm the scope in advance and issue the agreed documentation after erasure.",

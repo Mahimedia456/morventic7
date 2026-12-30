@@ -1,12 +1,12 @@
 import React from "react";
-import { email, secondEmail, url } from "./navigation";
+import { url } from "./navigation";
+import { contact, contactCopy } from "./contact";
 export function Legal({ ctx }) {
   const { lang, l, t, page } = ctx,
+    c = contactCopy[lang],
     privacy = page === "privacy",
     other = privacy ? "impressum" : "privacy";
   const {
-    VITE_OWNER: owner,
-    VITE_ADDRESS: address,
     VITE_REGISTER: register,
     VITE_REPRESENTATIVE: rep,
   } = import.meta.env;
@@ -30,9 +30,9 @@ export function Legal({ ctx }) {
         "詢價與庫存清單",
       ),
       l(
-        "Zur Beantwortung und Angebotserstellung benötigen wir Firma, Kontaktperson, E-Mail und Nachricht. Telefon, Angaben zu Geräten, Abholung und Löschung sowie Dateien sind freiwillig. Ohne Pflichtangaben ist kein Formularversand möglich. Bitte übermitteln Sie keine Passwörter, Gerätedaten von Nutzern oder sonstigen vertraulichen Inhalte.",
-        "We need a company, contact name, email and message to process the form and prepare an offer. Phone, equipment details, collection needs, erasure requests and files are optional. The form cannot be sent without the required fields. Omit passwords, user data from devices and other confidential information.",
-        "表單須填寫公司、聯絡人、電子郵件及訊息，以便回覆並報價。電話、設備、取件、資料清除需求和附件皆為選填。缺少必填項目時無法送出。請勿提交密碼、裝置使用者資料或機密內容。",
+        "Zur Beantwortung und Angebotserstellung benötigen wir Ihre E-Mail-Adresse und Nachricht. Firma, Telefon, Angaben zu Geräten, Abholung und Löschung sowie Dateien sind freiwillig. Ohne Pflichtangaben ist kein Formularversand möglich. Bitte übermitteln Sie keine Passwörter, Gerätedaten von Nutzern oder sonstigen vertraulichen Inhalte.",
+        "We need your email address and message to process the form and prepare an offer. Company, phone, equipment details, collection needs, erasure requests and files are optional. The form cannot be sent without the required fields. Omit passwords, user data from devices and other confidential information.",
+        "表單須填寫電子郵件及訊息，以便回覆並報價。公司名稱、電話、設備、取件、資料清除需求和附件皆為選填。缺少必填項目時無法送出。請勿提交密碼、裝置使用者資料或機密內容。",
       ),
       l(
         "Ihre Anfrage und Anhänge gelangen über Stackmail (20i) in das für Morventic Remarketing eingerichtete externe Geschäftspostfach. Bitte übermitteln Sie nur erforderliche Geschäftsdaten.",
@@ -61,23 +61,31 @@ export function Legal({ ctx }) {
       ),
     ],
     [
+      l("Zahlungsabwicklung und Geschäftsabschlüsse", "Payments and business transactions", "付款及商業交易"),
+      l(
+        "Über diese Website werden keine Zahlungsdaten abgefragt und keine Zahlungen ausgeführt. Die Zahlungsart wird im Rahmen des jeweiligen Angebots oder Vertrags vereinbart. Möglich sind PayPal, Banküberweisung sowie unter bestimmten Bedingungen Barzahlung; für internationale Kunden können weitere Vereinbarungen getroffen werden. Wenn ein Geschäft zustande kommt, können für die Zahlungsabwicklung erforderliche Rechnungs-, Transaktions- und Kontaktdaten verarbeitet und an die beteiligten Banken oder Zahlungsdienstleister übermittelt werden. Dies erfolgt zur Vertragsabwicklung und zur Erfüllung gesetzlicher Pflichten nach Art. 6 Abs. 1 lit. b und c DSGVO beziehungsweise bei Geschäftskontakten auf Grundlage berechtigter Interessen nach lit. f. Für die eigene Datenverarbeitung eines Zahlungsdienstes gelten dessen Datenschutzhinweise. Bitte übermitteln Sie keine Karten- oder Zugangsdaten über das Anfrageformular.",
+        "This website does not collect payment details or execute payments. Payment methods are agreed in the individual quotation or contract. PayPal, bank transfer and cash under certain conditions are available; other arrangements may be agreed with international customers. If a transaction takes place, invoice, transaction and contact data necessary for payment may be processed and shared with the relevant banks or payment providers. Processing supports contract performance and legal obligations under Article 6(1)(b) and (c) GDPR or legitimate interests under point (f) for business contacts. A payment provider's own processing is governed by its privacy notice. Do not submit card or login details through the enquiry form.",
+        "本網站不收集付款資料，也不執行付款。付款方式於個別報價或合約中約定，可使用 PayPal、銀行轉帳及特定條件下的現金付款，國際客戶亦可另行協商。交易成立時，可能處理付款所需的發票、交易和聯絡資料，並傳送給相關銀行或付款服務商，以履行合約及法定義務（GDPR 第 6 條第 1 項 b、c 款），或依企業聯絡的正當利益（f 款）處理。付款服務商自身的資料處理依其隱私聲明。請勿透過詢價表單提供卡片或登入資料。"
+      ),
+    ],
+    [
       l(
         "Internationale Datenverarbeitung",
         "International processing",
         "跨境處理",
       ),
       l(
-        "Bei Hosting, E-Mail und Messengern ist eine Verarbeitung außerhalb des EWR möglich. Vor dem Regelbetrieb sind Empfängerländer, Angemessenheitsbeschlüsse oder geeignete Garantien wie EU-Standardvertragsklauseln je Anbieter noch zu bestätigen. Informationen und Kopien anwendbarer Garantien können Sie bei uns anfragen.",
-        "Hosting, email and messaging may involve processing outside the EEA. Recipient countries and any adequacy decisions or safeguards such as EU standard contractual clauses still require verification for each provider before business use. Contact us for information and copies of applicable safeguards.",
-        "託管、電郵及即時通訊可能涉及歐洲經濟區以外的處理。正式使用前仍須逐一確認服務商的接收國、適足性決定或歐盟標準合約條款等保障。您可向我們索取適用保障的資訊及副本。",
+        "Bei Hosting, E-Mail und Messengern ist eine Verarbeitung außerhalb des EWR möglich. Informationen zu den Empfängerländern und anwendbaren Übermittlungsgrundlagen sowie Kopien geeigneter Garantien können Sie bei uns anfragen.",
+        "Hosting, email and messaging may involve processing outside the EEA. Contact us for information about recipient countries, applicable transfer mechanisms and copies of relevant safeguards.",
+        "託管、電郵及即時通訊可能涉及歐洲經濟區以外的處理。您可向我們索取接收國、適用移轉依據及相關保障的資訊與副本。",
       ),
     ],
     [
       l("Speicherdauer", "Retention", "保存期限"),
       l(
-        "Anfragen und Anhänge werden gelöscht, sobald die Bearbeitung und erforderliche Nachverfolgung abgeschlossen sind, außer wenn gesetzliche Pflichten oder die Rechtsverteidigung eine längere Speicherung erfordern. Technische Protokolle werden für Fehleranalyse und Sicherheit benötigt. Die konkreten Löschfristen der Anbieter und des Geschäftspostfachs sind noch zu prüfen.",
-        "We delete correspondence and attachments after handling and necessary follow-up unless legal retention duties or the defence of claims require longer storage. Technical logs support diagnosis and security. Provider log schedules and deletion in the business mailbox still need verification.",
-        "處理及必要跟進結束後會刪除來信和附件，依法保存或法律抗辯所需者除外。技術紀錄用於故障分析和安全防護。服務商紀錄及業務信箱的刪除期限仍待確認。",
+        "Anfragen und Anhänge werden gelöscht, sobald die Bearbeitung und erforderliche Nachverfolgung abgeschlossen sind, außer wenn gesetzliche Pflichten oder die Rechtsverteidigung eine längere Speicherung erfordern. Technische Protokolle werden für Fehleranalyse und Sicherheit benötigt. Die Speicherdauer richtet sich nach dem Verarbeitungszweck und geltenden Aufbewahrungspflichten.",
+        "We delete correspondence and attachments after handling and necessary follow-up unless legal retention duties or the defence of claims require longer storage. Technical logs support diagnosis and security. Retention depends on processing purposes and applicable retention obligations.",
+        "處理及必要跟進結束後會刪除來信和附件，依法保存或法律抗辯所需者除外。技術紀錄用於故障分析和安全防護。保存期限依處理目的及適用的保存義務而定。",
       ),
     ],
     [
@@ -94,18 +102,9 @@ export function Legal({ ctx }) {
     ],
   ];
   return (
-    <section className="site-shell section-space legal">
+    <section className={"site-shell section-space legal"+(privacy?"":" legal-impressum")}>
       <div className="section-kicker">Morventic Remarketing</div>
       <h1>{ctx.title}</h1>
-      {(privacy || !owner || !address) && (
-        <p className="notice">
-          {l(
-            "Entwurf · Anbieterangaben und Datenschutzprüfung ausstehend.",
-            "Draft · Operator details and privacy review pending.",
-            "草稿 · 經營者資訊及隱私審查待確認。",
-          )}
-        </p>
-      )}
       <article>
         <h2>
           {privacy
@@ -119,8 +118,7 @@ export function Legal({ ctx }) {
         <p>
           <strong>Morventic Remarketing</strong>
         </p>
-        {owner && <p>{owner}</p>}
-        {address && <p>{address}</p>}
+
         {rep && (
           <p>
             {l("Vertretung", "Representative", "代表人")} · {rep}
@@ -131,20 +129,22 @@ export function Legal({ ctx }) {
             {l("Register", "Register", "登記資料")} · {register}
           </p>
         )}
-        {(!owner || !address) && (
-          <p>
-            {l(
-              "Der vollständige rechtliche Name und die ladungsfähige Anschrift stehen noch aus.",
-              "The operator’s full legal name and address for service are pending.",
-              "經營者法定全名及送達地址待確認。",
-            )}
-          </p>
-        )}
-        {[email, secondEmail].map((m) => (
-          <a className="direct" key={m} href={"mailto:" + m}>
-            {m}
-          </a>
-        ))}
+        <div className="legal-contact-grid">
+          <div>
+            <h3>{c.address}</h3>
+            <address>{contact.street}<br/>{contact.city}<br/>{l("Deutschland", "Germany", "德國")}</address>
+          </div>
+          <div>
+            <h3>{l("Kontakt", "Contact", "聯絡方式")}</h3>
+            <dl className="legal-contact-list">
+              <dt>{c.phone}</dt><dd><a href={contact.phoneHref}>{contact.phone}</a></dd>
+              <dt>{l("Handy / WhatsApp","Mobile / WhatsApp","手機／WhatsApp")}</dt>
+              <dd><a href={contact.mobileHref}>{contact.mobile}</a><br/><a className="legal-whatsapp" href={contact.whatsapp} target="_blank" rel="noopener noreferrer">{l("WhatsApp-Nachricht senden","Send a WhatsApp message","傳送 WhatsApp 訊息")}</a></dd>
+              <dt>{l("E-Mail", "Email", "電子郵件")}</dt>
+              <dd>{contact.emails.map(m=><a key={m} href={"mailto:"+m}>{m}</a>)}</dd>
+            </dl>
+          </div>
+        </div>
       </article>
       {privacy ? (
         sections.map(([h, ...ps]) => (
@@ -165,23 +165,53 @@ export function Legal({ ctx }) {
                 "增值稅識別號碼",
               )}
             </h2>
-            <p>DE479494541</p>
+            <p>{contact.vat}</p>
           </article>
           <article>
-            <h2>
-              {l(
-                "Geschäftlicher Geltungsbereich",
-                "Commercial scope",
-                "業務範圍",
-              )}
-            </h2>
-            <p>
-              {l(
-                "Unser Angebot richtet sich an Unternehmen. Abbildungen sind Beispiele. Stückzahlen, Zustand, Preis und Leistungsumfang werden für jedes Los gesondert vereinbart. Eine Anfrage ist keine Bestellung.",
-                "Our services are for businesses. Pictures are illustrative. We agree quantity, condition, price and scope separately for each lot. Enquiries do not place orders.",
-                "本服務面向企業。圖片僅供參考，數量、狀態、價格與服務範圍依批次另議。詢價不構成訂單。",
-              )}
-            </p>
+            <h2>{l("Geschäftstätigkeit und Geltungsbereich", "Business activities and scope", "業務及適用範圍")}</h2>
+            <p>{l(
+              "Morventic Remarketing ist auf den An- und Verkauf gebrauchter IT-Hardware im gewerblichen Bereich spezialisiert. Der Schwerpunkt liegt auf dem Handel mit IT-Komponenten und vollständigen Systemen, Leasing-Rückläufern, Beständen aus Büro- und Firmenauflösungen sowie größeren Warenposten. Unsere Leistungen umfassen außerdem die Organisation der Abholung, den internationalen Handel und auf Anfrage die Datenlöschung mit Löschzertifikat.",
+              "Morventic Remarketing specialises in buying and selling used IT hardware for businesses. Its focus includes IT components and complete systems, leasing returns, stock from office and company clearances, and larger hardware lots. Services also include arranging collections, international trading, and data erasure with a deletion certificate on request.",
+              "Morventic Remarketing 專營企業二手 IT 硬體的收購與銷售，著重 IT 零組件及完整系統、租賃退回設備、辦公室及企業清場庫存與大量貨品交易。服務亦包含安排取件、國際貿易及依需求提供附刪除證明的資料刪除服務。"
+            )}</p>
+            <p>{l(
+              "Das Angebot richtet sich an Unternehmen und gewerbliche Geschäftspartner. Über die Website können Interessenten unverbindliche Anfragen stellen. Ein Vertrag kommt durch eine gesonderte Vereinbarung zwischen den Geschäftspartnern zustande. Mengen, Zustand, Verfügbarkeit, Preise sowie Zahlungs-, Liefer- und Leistungsbedingungen werden für den jeweiligen Auftrag abgestimmt.",
+              "The offer is directed to businesses and commercial partners. Visitors may submit non-binding enquiries through the website. A contract is concluded by separate agreement between the parties. Quantities, condition, availability, prices, payment, delivery and service conditions are agreed for each transaction.",
+              "本服務面向企業及商業合作夥伴。訪客可透過網站提出非約束性詢價。合約由交易雙方另行協議成立。數量、狀態、供貨、價格、付款、交付及服務條件均依個別交易確認。"
+            )}</p>
+          </article>
+          <article>
+            <h2>{l("Standort, Abholung und Anlieferung", "Location, collection and delivery", "所在地、取件與交貨")}</h2>
+            <p>{c.location}. {c.appointment} {c.collection}</p>
+            <p>{c.warehouse}</p>
+          </article>
+          <article>
+            <h2>{l("Informationen auf dieser Website", "Website information", "網站資訊")}</h2>
+            <p>{l(
+              "Die dargestellten Produkte, technischen Angaben und Abbildungen informieren über die angebotenen Warengruppen und Leistungen. Abbildungen sind beispielhaft und stellen keine Zusicherung eines bestimmten Lagerbestandes dar. Die tatsächliche Ausstattung, der Zustand und der vereinbarte Leistungsumfang sind dem jeweiligen Angebot zu entnehmen. Hinweise auf Fehler oder veraltete Informationen nehmen wir gerne über die oben genannten Kontaktmöglichkeiten entgegen.",
+              "The products, technical information and images describe the categories and services offered. Images are illustrative and do not constitute a promise of specific stock. Actual specifications, condition and agreed services are set out in the individual quotation. Please use the contact details above to report errors or outdated information.",
+              "所列產品、技術資訊及圖片用於介紹所提供的類別與服務。圖片僅供參考，不代表特定庫存承諾。實際規格、狀態及約定的服務範圍以個別報價為準。如發現錯誤或過時資訊，歡迎以上述方式聯絡。"
+            )}</p>
+          </article>
+          <article>
+            <h2>{l("Externe Verlinkungen", "External links", "外部連結")}</h2>
+            <p>{l(
+              "Einzelne Funktionen dieser Website führen zu externen Angeboten, beispielsweise WhatsApp. Die Inhalte und Datenschutzbedingungen externer Angebote liegen im Verantwortungsbereich der jeweiligen Betreiber. Informationen zur Verarbeitung personenbezogener Daten beim Besuch unserer Website und bei der Kontaktaufnahme finden Sie in unserer Datenschutzerklärung.",
+              "Certain functions link to external services, such as WhatsApp. Their operators are responsible for the external content and privacy terms. Our privacy policy describes personal data processing when you visit this website or contact us.",
+              "本網站部分功能連至外部服務，例如 WhatsApp。外部內容及隱私條款由各服務營運者負責。瀏覽本網站及聯絡我們時的個人資料處理方式，請參閱隱私權政策。"
+            )}</p>
+          </article>
+          <article>
+            <h2>{l("Urheberrecht und Kennzeichen", "Copyright and trademarks", "著作權及商標")}</h2>
+            <p>{l(
+              "Die Inhalte dieser Website können urheberrechtlich geschützt sein. Eine Nutzung oder Weitergabe über die gesetzlichen Erlaubnisse hinaus bedarf der Zustimmung des jeweiligen Rechteinhabers. Produkt- und Herstellernamen dienen der Beschreibung der betreffenden IT-Hardware. Rechte Dritter bleiben unberührt.",
+              "Website content may be protected by copyright. Use or redistribution beyond statutory permissions requires consent from the relevant rights holder. Product and manufacturer names identify the hardware concerned. Third-party rights remain unaffected.",
+              "本網站內容可能受著作權保護。超出法定許可的使用或再散布須取得相關權利人同意。產品及製造商名稱用於描述相關硬體，第三方權利不受影響。"
+            )}</p>
+          </article>
+          <article>
+            <h2>{l("Datenschutz", "Data protection", "資料保護")}</h2>
+            <p>{l("Informationen zur Verarbeitung Ihrer Daten, zu Anfragen über das Kontaktformular und zu Ihren Datenschutzrechten finden Sie in der","Information about data processing, contact enquiries and your privacy rights can be found in our","有關資料處理、聯絡表單及您的隱私權利，請參閱")} <a href={url(lang,"privacy")}>{t.pageTitles.privacy}</a>.</p>
           </article>
         </>
       )}

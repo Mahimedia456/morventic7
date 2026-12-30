@@ -4,6 +4,6 @@ export const serviceLabels = {
   leasing: { de: "Leasing-Rückläufer", en: "Leasing returns", zh: "租賃退回設備" },
   office: { de: "Büroauflösung", en: "Office clearance", zh: "辦公室清場" },
   collection: { de: "Abholung", en: "Collection service", zh: "設備取件服務" },
-  erasure: { de: "Datenlöschung mit Zertifikat auf Anfrage", en: "Certified data erasure on request", zh: "依需求提供認證資料清除" },
+  erasure: { de: "Datenlöschung mit Löschzertifikat auf Anfrage", en: "Data erasure with deletion certificate on request", zh: "資料刪除及按要求提供刪除證明" },
   export: { de: "Export", en: "Export", zh: "出口" },
 };

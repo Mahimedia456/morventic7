@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import handle from "../api/inquiry.js";
 const sample = {
   company: "Test & Co",
-  person: "Example",
   email: "tester@example.org",
   message: "Sample",
   service: "erasure",
@@ -82,6 +81,9 @@ assert.equal(request.attachments[0].content.toString(),"Model,Quantity")
 assert.match(request.html,/Test &amp; Co/)
 assert.match(request.text,/Erasure certificate requested: Yes/)
 await run({attachments:[{filename:"invalid.pdf",content:"MQ=="}]},400);
+await run({company:""},200);
+assert.match(request.subject,/tester@example.org/);
+assert.doesNotMatch(request.text,/^Contact:/m);
 reject=true;
 await run({},502)
 console.log("Offline SMTP tests passed, including CSV and server rejection.")
