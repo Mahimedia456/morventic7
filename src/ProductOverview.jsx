@@ -18,7 +18,6 @@ export function ProductOverview({ product, lang }) {
               <img src={image} alt={product.name[lang]} />
               <span><Image size={17} /> {l("Bild ansehen", "View image", "查看圖片")}</span>
             </button>
-            <small>{l("Symbolbild · Ausstattung nach Angebot", "Illustrative image · configuration per quote", "示意圖片 · 配置依報價確認")}</small>
             <dialog ref={dialog} className="image-dialog" onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
               <button type="button" onClick={() => dialog.current.close()} aria-label={l("Schließen", "Close", "關閉")}><X /></button>
               <img src={"/assets/" + product.img} alt={product.name[lang]} />

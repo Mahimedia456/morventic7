@@ -114,3 +114,38 @@ html {scroll-padding-top:128px}
  html[data-motion=on] .carousel-card:nth-child(3n+2){animation-delay:.07s}
  html[data-motion=on] .carousel-card:nth-child(3n){animation-delay:.14s}
 }
+
+/* MORVENTIC_EXPORT_GLOBE_MOTION_V1 */
+/* Outside sways from one side to the other, like a floating globe.
+   Geography glides behind the circular clipping mask for an actual spinning-sphere impression.
+   One full world period = the horizontal width of each repeated world map. */
+.route-art .route-globe,
+.route-art .earth-map-track { will-change: transform; }
+@keyframes mr-globe-come-go {
+  0%, 100% { transform: translate3d(-16px, 2px, 0); }
+  50% { transform: translate3d(16px, -6px, 0); }
+}
+@keyframes mr-globe-world-rotate {
+  from { transform: translateX(0); }
+  to { transform: translateX(-360px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion="on"] .route-art .route-globe {
+    animation: mr-globe-come-go 8s ease-in-out infinite;
+  }
+  html[data-motion="on"] .route-art .earth-map-track {
+    animation: mr-globe-world-rotate 26s linear infinite;
+  }
+}
+html[data-motion="off"] .route-art .route-globe,
+html[data-motion="off"] .route-art .earth-map-track {
+  animation: none !important;
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-art .route-globe, .route-art .earth-map-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+/* END_MORVENTIC_EXPORT_GLOBE_MOTION_V1 */
