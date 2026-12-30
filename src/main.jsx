@@ -6,6 +6,7 @@ import "@fontsource/barlow-condensed/latin-700.css";
 import "./styles.css";
 import "./enterprise.css";
 import "./final.css";
+import "./brand-theme.css";
 import { App, resolve } from "./App";
 const path = location.pathname;
 const ctx = resolve(path);

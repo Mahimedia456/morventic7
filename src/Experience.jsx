@@ -67,9 +67,9 @@ export function TradeRoutes({ lang, detail }) {
           <svg viewBox="0 0 480 350" fill="none">
             <defs>
               <radialGradient id="earth" cx=".32" cy=".22" r=".8">
-                <stop stopColor="#237761" />
-                <stop offset=".7" stopColor="#0d3b34" />
-                <stop offset="1" stopColor="#061e1c" />
+                <stop stopColor="#297723" />
+                <stop offset=".7" stopColor="#103b0d" />
+                <stop offset="1" stopColor="#081e06" />
               </radialGradient>
               <pattern
                 id="land"
@@ -77,7 +77,7 @@ export function TradeRoutes({ lang, detail }) {
                 height="4.6"
                 patternUnits="userSpaceOnUse"
               >
-                <circle cx="2.3" cy="2.3" r="1.55" fill="#94efb0" />
+                <circle cx="2.3" cy="2.3" r="1.55" fill="#9aef94" />
               </pattern>
               <clipPath id="horizon">
                 <circle cx="240" cy="175" r="146" />
@@ -87,7 +87,7 @@ export function TradeRoutes({ lang, detail }) {
               cx="240"
               cy="175"
               r="158"
-              stroke="#96f6bd"
+              stroke="#9ff29a"
               strokeOpacity=".18"
               strokeDasharray="2 6"
             />
@@ -96,10 +96,10 @@ export function TradeRoutes({ lang, detail }) {
               cy="175"
               r="146"
               fill="url(#earth)"
-              stroke="#75d8a7"
+              stroke="#7cd875"
             />
             <g clipPath="url(#horizon)">
-              <g stroke="#b3ffdc" opacity=".18" strokeWidth=".75">
+              <g stroke="#bff7bb" opacity=".18" strokeWidth=".75">
                 {[45, 90, 126].map((r) => (
                   <ellipse key={r} cx="240" cy="175" rx={r} ry="146" />
                 ))}
@@ -118,7 +118,7 @@ export function TradeRoutes({ lang, detail }) {
               rx="219"
               ry="73"
               transform="rotate(-21 240 175)"
-              stroke="#6af0bb"
+              stroke="#76ed6d"
               strokeWidth=".8"
               opacity=".42"
             />
@@ -133,7 +133,7 @@ export function TradeRoutes({ lang, detail }) {
                 <g key={x}>
                   <path
                     d={path}
-                    stroke="#deffe9"
+                    stroke="#e3fbe2"
                     strokeWidth="1.6"
                     opacity=".7"
                   />
@@ -141,12 +141,12 @@ export function TradeRoutes({ lang, detail }) {
                     d={path}
                     className="signal"
                     pathLength="100"
-                    stroke="#c7ff83"
+                    stroke="#97f191"
                     strokeLinecap="round"
                     strokeWidth="3"
                     style={{ animationDelay: -i * 1.3 + "s" }}
                   />
-                  <circle cx={x} cy={y} r="7" fill="#c2ffc8" opacity=".28" />
+                  <circle cx={x} cy={y} r="7" fill="#ccf8c9" opacity=".28" />
                   <circle cx={x} cy={y} r="3" fill="white" />
                 </g>
               );
@@ -155,7 +155,7 @@ export function TradeRoutes({ lang, detail }) {
               cx="224"
               cy="100"
               r="12"
-              fill="#b9ff93"
+              fill="#a4f39f"
               opacity=".28"
               className="hub"
             />

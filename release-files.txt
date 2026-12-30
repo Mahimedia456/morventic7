@@ -69,6 +69,7 @@ src/Legal.jsx
 src/ProductOverview.jsx
 src/ServicesCarousel.jsx
 src/Slider.jsx
+src/brand-theme.css
 src/business.js
 src/catalog.js
 src/enterprise.css
