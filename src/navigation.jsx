@@ -14,10 +14,8 @@ import { businessServices, serviceSlugs, servicesPage } from "./business";
 import { serviceLabels } from "./serviceLabels";
 export const email = import.meta.env.VITE_BUSINESS_EMAIL || "info@morventic.de";
 export const secondEmail = "info@morventic.com";
-const number = (import.meta.env.VITE_WHATSAPP ?? "+491704896683").replace(
-  /[ +()-]/g,
-  "",
-);
+// Shared by the floating contact icon, navigation and enquiry pages.
+const number = "4917657998391";
 export const whatsapp = /^[1-9]\d{7,14}$/.test(number)
   ? "https://wa.me/" + number
   : null;

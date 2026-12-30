@@ -19,7 +19,7 @@ Copy .env.example to .env.local for local testing. Set production values in the 
 - RESEND_API_KEY and FROM_EMAIL must belong to an authorized email sending account and verified sender.
 - VITE_OWNER and VITE_ADDRESS appear on the legal notice after rebuilding. Obtain the correct business details first.
 - BUSINESS_REVIEWED, LEGAL_REVIEWED and CERTIFICATE_REVIEWED are manual review records. Set each to true only after the relevant review.
-- VITE_WHATSAPP contains the supplied number 491704896683.
+- The shared WhatsApp link is configured in src/navigation.jsx.
 
 Run npm.cmd run release:check to check whether configuration values are present. This check cannot verify domain ownership, legal compliance or delivery to an inbox.
 
