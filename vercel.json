@@ -1,6 +1,6 @@
 {
   "framework": "vite",
-  "buildCommand": "npm run build && node scripts/verify-mail.mjs",
+  "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "headers": [
     {

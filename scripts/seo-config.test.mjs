@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import { seoConfig } from './seo-config.mjs';
+const prod = seoConfig({});
+assert(prod.isIndexable('/en'));
+assert(prod.isIndexable('/de/products'));
+assert(!prod.isIndexable('/en/privacy'));
+assert(!prod.isIndexable('/zh/impressum'));
+const reviewed = seoConfig({LEGAL_REVIEWED:'true', BUSINESS_REVIEWED:'true', VITE_OWNER:'Verified', VITE_ADDRESS:'Verified'});
+assert(reviewed.isIndexable('/de/impressum'));
+assert(!seoConfig({VERCEL_ENV:'preview'}).isIndexable('/en'));
+assert(!seoConfig({INDEXING_ENABLED:'false'}).isIndexable('/en'));
+assert.equal(seoConfig({SITE_URL:'https://example.org/'}).site,'https://example.org');
+assert.throws(()=>seoConfig({SITE_URL:'http://example.org'}));
+console.log('SEO configuration checks passed.');
