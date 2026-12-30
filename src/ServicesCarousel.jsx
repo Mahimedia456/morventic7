@@ -24,7 +24,7 @@ export function ServicesCarousel({ lang }) {
     const el = track.current;
     const card = el.firstElementChild;
     el.scrollBy({ left: direction * (card.getBoundingClientRect().width + 20),
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+      behavior: document.documentElement.dataset.motion==="off" || window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
   return (
     <section className="services-carousel section-space" aria-label={l("B2B-Services", "B2B services", "B2B 服務")}>

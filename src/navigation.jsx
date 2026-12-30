@@ -13,7 +13,7 @@ import { categoryData, copy, languages } from "./i18n";
 import { businessServices, serviceSlugs, servicesPage } from "./business";
 import { serviceLabels } from "./serviceLabels";
 export const email = import.meta.env.VITE_BUSINESS_EMAIL || "info@morventic.de";
-export const secondEmail="info@morventic.com";
+export const secondEmail = "info@morventic.com";
 const number = (import.meta.env.VITE_WHATSAPP ?? "+491704896683").replace(
   /[ +()-]/g,
   "",
@@ -45,9 +45,9 @@ function Brand({ lang, footer }) {
   return (
     <a className={footer ? "footer-logo-link" : "logo-link"} href={url(lang)}>
       <img
-        width="1598"
-        height="416"
-        src="/assets/morventic-option-08.webp"
+        width="2071"
+        height="523"
+        src={"/brand/" + lang + (footer ? "-footer" : "-header") + ".svg"}
         alt="Morventic Remarketing"
       />
     </a>
@@ -60,20 +60,29 @@ function Panel({ lang, section }) {
     half = Math.ceil(entries.length / 2),
     l = local(lang);
   return (
-    <div className={"mega-panel " + (products ? "compact-products" : "")} id={"panel-" + section} data-section={section}>
+    <div
+      className={"mega-panel " + (products ? "compact-products" : "")}
+      id={"panel-" + section}
+      data-section={section}
+    >
       <div className="site-shell mega-grid">
-        {!products && <div className={"mega-promo " + section}>
-          <span>MR / {t.nav[nav.indexOf(section)]}</span>
-          <h3>{products ? t.featuredTitle : servicesPage[lang].title}</h3>
-          <p>{products ? t.featuredDesc : servicesPage[lang].intro}</p>
-          <a href={url(lang, section)}>
-            {products
-              ? t.all
-              : l("Alle Leistungen", "All services", "全部服務")}{" "}
-            <ArrowRight size={17} />
-          </a>
-        </div>}
-        {(products ? [entries] : [entries.slice(0, half), entries.slice(half)]).map((group, i) => (
+        {!products && (
+          <div className={"mega-promo " + section}>
+            <span>MR / {t.nav[nav.indexOf(section)]}</span>
+            <h3>{products ? t.featuredTitle : servicesPage[lang].title}</h3>
+            <p>{products ? t.featuredDesc : servicesPage[lang].intro}</p>
+            <a href={url(lang, section)}>
+              {products
+                ? t.all
+                : l("Alle Leistungen", "All services", "全部服務")}{" "}
+              <ArrowRight size={17} />
+            </a>
+          </div>
+        )}
+        {(products
+          ? [entries]
+          : [entries.slice(0, half), entries.slice(half)]
+        ).map((group, i) => (
           <div key={i} className="mega-list">
             {group.map((entry, j) => (
               <a href={entry.path} key={entry.path}>
@@ -152,7 +161,8 @@ export function Header({ lang, page, id }) {
           if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget))
             close();
         }}
-        onMouseEnter={()=>clearTimeout(timer.current)} onMouseLeave={() => {
+        onMouseEnter={() => clearTimeout(timer.current)}
+        onMouseLeave={() => {
           timer.current = setTimeout(() => show(""), 180);
         }}
       >
@@ -294,7 +304,8 @@ export function Footer({ lang }) {
             <div className="footer-about">
               <Brand lang={lang} footer />
               <p>{t.footerDesc}</p>
-              <a href={"mailto:" + email}>{email}</a><a href={"mailto:"+secondEmail}>{secondEmail}</a>
+              <a href={"mailto:" + email}>{email}</a>
+              <a href={"mailto:" + secondEmail}>{secondEmail}</a>
             </div>
             <div className="footer-col">
               <h3>{t.footerNav}</h3>

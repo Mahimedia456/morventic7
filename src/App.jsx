@@ -1,4 +1,5 @@
-import { MotionController, MotionButton, TradeRoutes } from "./Experience";
+import { Showcase } from "./Slider";
+import { MotionController, TradeRoutes } from "./Experience";
 import { Legal } from "./Legal";
 import React, { useState } from "react";
 import {
@@ -712,29 +713,22 @@ function Content({ ctx }) {
   if (page === "home")
     return (
       <>
-        <section className="home-hero">
-          <div className="hero-motion-detail" aria-hidden="true"><span/><span/><span/></div>
-          <div className="hero-texture" />
-          <div className="hero-hardware" />
-          <div className="hero-noise" />
-          <div className="site-shell hero-layout">
-            <div className="hero-copy">
-              <Tag light>{t.eyebrow}</Tag>
-              <h1>
-                <span>{t.heroA}</span>
-                <strong>{t.heroB}</strong>
-              </h1>
-              <p>{ctx.intro}</p>
-              <div className="hero-actions">
-                <Button to={url(lang, "sell")}>{t.sellCta}</Button>
-                <Button to={url(lang, "wholesale")} outline>
-                  {t.wholesaleCta}
-                </Button>
-              </div>
+        <Showcase lang={lang}>
+          <div className="hero-copy">
+            <Tag light>{t.eyebrow}</Tag>
+            <h1>
+              <span>{t.heroA}</span>
+              <strong>{t.heroB}</strong>
+            </h1>
+            <p>{ctx.intro}</p>
+            <div className="hero-actions">
+              <Button to={url(lang, "sell")}>{t.sellCta}</Button>
+              <Button to={url(lang, "wholesale")} outline>
+                {t.wholesaleCta}
+              </Button>
             </div>
-            <MotionButton lang={lang}/>
           </div>
-        </section>
+        </Showcase>
         <div className="ticker-band" aria-hidden="true">
           <div className="ticker-track">
             {Array.from({ length: 4 }, (_, i) => (
@@ -748,7 +742,7 @@ function Content({ ctx }) {
         <Trade ctx={ctx} />
         <Catalog ctx={ctx} ids={categoryData.map((c) => c.id)} />
         <ServicesCarousel lang={lang} />
-        <TradeRoutes lang={lang}/>
+        <TradeRoutes lang={lang} />
         <Story ctx={ctx} />
         <Process t={t} />
         {faq}
@@ -808,6 +802,7 @@ function Content({ ctx }) {
       <>
         <Hero ctx={ctx} anchor="enquiry" />
         <Brief ctx={ctx} sid={sid} />
+        {sid === "export" && <TradeRoutes lang={lang} detail />}
         {trading ? <Stock ctx={ctx} /> : <Guide ctx={ctx} sid={sid} />}
         <Catalog ctx={ctx} ids={focus[sid]} />
         <Directory ctx={ctx} ids={related[sid]} />
@@ -830,7 +825,7 @@ export function App({ path }) {
   const ctx = resolve(path);
   return (
     <>
-      <MotionController/>
+      <MotionController />
       <Header lang={ctx.lang} page={ctx.page} id={ctx.id} />
       <main>
         <Content ctx={ctx} />

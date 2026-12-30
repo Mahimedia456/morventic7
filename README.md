@@ -16,7 +16,7 @@ The production build checks SMTP login. Preview deployments skip this check. Eac
 
 ## Git and rollback
 
-On an authenticated PC use the included PUSH-MORVENTIC7.ps1 to clone the existing repository into a new sibling folder, copy only the release files and push to main. The script stops if remote main has changed from the reviewed baseline. It does not force-push. Check the Git integration in the existing project before relying on automatic deployments. For manual deployment use npx vercel link --project morventic7 and npx vercel --prod from this directory under the correct team.
+On an authenticated PC use the included PUSH-MORVENTIC7.ps1 to clone the existing repository into a new sibling folder, copy only the release files and push to main. Review independent changes on main before applying this release. It does not force-push. Check the Git integration in the existing project before relying on automatic deployments. For manual deployment use npx vercel link --project morventic7 and npx vercel --prod from this directory under the correct team.
 
 Save the previous source folder separately. For a Vercel rollback, choose the prior ready deployment in the existing project. The prior release used sample-only forms. Verify current environment values when rebuilding any older revision.
 
