@@ -149,3 +149,21 @@ html[data-motion="off"] .route-art .earth-map-track {
   }
 }
 /* END_MORVENTIC_EXPORT_GLOBE_MOTION_V1 */
+
+/* MORVENTIC_MR_GLOBE_SYMBOL */
+.story-visual .story-visual-stamp{background:#fff;color:#16760a;gap:5px;box-shadow:0 12px 30px #0e4f0d35}
+.story-visual .story-visual-stamp img{width:75%;height:auto;object-fit:contain}
+.story-visual .story-visual-stamp span{margin:0;font-size:clamp(7px,.8vw,11px)}
+.mr-inline-brand{display:inline-flex!important;align-items:center;gap:8px}
+.mr-inline-brand img{width:30px;height:18px;object-fit:contain}
+.feature-section:before,.ending-section:before,.service-detail-hero:after{
+ content:""!important; background:url('/brand/mr-symbol-light.svg') center/contain no-repeat;
+ font-size:0;pointer-events:none;line-height:0;
+}
+.feature-section:before{width:min(42vw,520px);height:295px;right:-20px;bottom:-45px;opacity:.035}
+.ending-section:before{width:min(40vw,490px);height:280px;right:2%;top:50%;transform:translateY(-50%);opacity:.12}
+.service-detail-hero:after{width:min(37vw,440px);height:250px;right:4%;bottom:-35px;opacity:.07}
+@media(max-width:680px){
+ .ending-section:before{width:52vw;height:125px;right:-5%;top:auto;bottom:0;transform:none;opacity:.08}
+ .service-detail-hero:after{width:48vw;height:120px;bottom:0;opacity:.05}
+}

@@ -184,9 +184,7 @@ export function InquiryForm({
     <form className="inquiry-form reveal" onSubmit={onSubmit}>
       <div className="form-top">
         <span>
-          {serviceId
-            ? `MR / ${businessServices.find((item) => item.id === serviceId)?.title[lang] || "SERVICE"}`
-            : "MR / B2B"}
+          <span className="mr-inline-brand"><img src="/brand/mr-symbol.svg" alt="" /> {serviceId ? (businessServices.find((item) => item.id === serviceId)?.title[lang] || "B2B") : "B2B"}</span>
         </span>
         <span>↗</span>
       </div>

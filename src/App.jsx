@@ -441,9 +441,7 @@ function Story({ ctx }) {
       <div className="site-shell story-grid">
         <div className="story-visual">
           <img src={media("warehouse.webp")} loading="lazy" alt="" />
-          <div className="story-visual-stamp">
-            MR<span>REMARKETING</span>
-          </div>
+          <div className="story-visual-stamp" aria-hidden="true"><img src="/brand/mr-symbol.svg" alt="" /><span>REMARKETING</span></div>
         </div>
         <div className="story-content">
           <Tag>{t.aboutKicker}</Tag>

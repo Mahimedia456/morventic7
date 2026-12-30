@@ -68,7 +68,7 @@ function Panel({ lang, section }) {
       <div className="site-shell mega-grid">
         {!products && (
           <div className={"mega-promo " + section}>
-            <span>MR / {t.nav[nav.indexOf(section)]}</span>
+            <span className="mr-inline-brand"><img src="/brand/mr-symbol.svg" alt="" /> {t.nav[nav.indexOf(section)]}</span>
             <h3>{products ? t.featuredTitle : servicesPage[lang].title}</h3>
             <p>{products ? t.featuredDesc : servicesPage[lang].intro}</p>
             <a href={url(lang, section)}>
