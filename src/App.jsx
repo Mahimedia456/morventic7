@@ -347,17 +347,15 @@ function Catalog({ ctx, ids }) {
               key={c.id}
             >
               <div className="product-image">
-                <span className="prod-badge">{c.code} / 09</span>
+                
                 <img
                   src={media(c.img.replace("product-", "tile-"))}
                   loading="lazy"
                   alt={c.name[lang]}
                 />
-                <span className="product-arrow">
-                  <ArrowUpRight />
-                </span>
               </div>
               <div className="prod-caption">
+                <span className="product-arrow"><ArrowUpRight /></span>
                 <div>
                   <span className="prod-code">{c.sub[lang]}</span>
                   <h3>{c.name[lang]}</h3>
@@ -406,7 +404,7 @@ function Directory({ ctx, ids }) {
                 key={s.id}
                 href={url(lang, "services", s.id)}
               >
-                <Icon size={30} strokeWidth={1.6} />
+                <span className="service-photo"><img loading="lazy" alt="" src={media("service-" + s.id + ".webp")} /></span>
                 <div>
                   <h3>{serviceLabels[s.id][lang]}</h3>
                   <p>{s.short[lang]}</p>

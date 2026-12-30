@@ -31,6 +31,13 @@ public/assets/product-networking.webp
 public/assets/product-ram.webp
 public/assets/product-servers.webp
 public/assets/product-storage.webp
+public/assets/service-collection.webp
+public/assets/service-erasure.webp
+public/assets/service-export.webp
+public/assets/service-leasing.webp
+public/assets/service-office.webp
+public/assets/service-purchase.webp
+public/assets/service-sales.webp
 public/assets/tile-components.webp
 public/assets/tile-cpus.webp
 public/assets/tile-desktops.webp

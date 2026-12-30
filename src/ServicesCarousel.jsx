@@ -4,7 +4,6 @@ import { businessServices } from "./business";
 import { serviceLabels } from "./serviceLabels";
 import { local, url } from "./navigation";
 
-const assets = ["fleet","product-servers","product-laptops","office","collection","erasure","export"];
 
 export function ServicesCarousel({ lang }) {
   const track = useRef(null);
@@ -44,7 +43,7 @@ export function ServicesCarousel({ lang }) {
           {businessServices.map((service, i) => (
             <a className="carousel-card" key={service.id} href={url(lang, "services", service.id)}>
               <div className="carousel-image">
-                <img src={"/assets/" + assets[i] + ".webp"} alt="" loading="lazy" />
+                <img src={"/assets/" + "service-" + service.id + ".webp"} alt="" loading="lazy" />
                 <span>{String(i + 1).padStart(2, "0")} / 07</span>
               </div>
               <div className="carousel-card-body">

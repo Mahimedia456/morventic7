@@ -76,3 +76,41 @@ html {scroll-padding-top:128px}
   .nav-link{font-size:12px}
   .header-cta{font-size:11px}
 }
+
+/* Hardware and services gallery */
+.products-grid .product-image,.carousel-image{aspect-ratio:1.5;background:#101914;border:0}
+.products-grid .product-card,.service-track .carousel-card{background:white;border:1px solid #dfe7df;border-radius:12px;overflow:hidden;isolation:isolate}
+.product-card .prod-caption{padding:19px 20px 22px}
+.product-card .prod-caption h3{margin:6px 0 0;line-height:1.12;overflow-wrap:anywhere}
+.product-card .product-arrow{bottom:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff70}
+.carousel-image span{display:none}
+.service-photo{display:block;flex:none;width:clamp(100px,10vw,148px);aspect-ratio:1.45;overflow:hidden;border-radius:8px}
+.service-photo img{width:100%;height:100%;object-fit:cover}
+.directory .service-row{align-items:center;gap:18px}
+.directory .service-row h3{text-decoration:none;overflow-wrap:anywhere}
+.service-row div{min-width:0}
+:is(.product-card,.carousel-card,.service-row):focus-visible{outline:3px solid var(--green);outline-offset:3px}
+@media(max-width:680px){
+ .product-card .prod-caption{padding:14px}
+ .products-grid .product-arrow{width:30px;height:30px;right:7px;bottom:7px}
+ .directory .service-row{display:grid;grid-template-columns:1fr auto;gap:12px}
+ .service-photo{width:100%;aspect-ratio:2;grid-column:1/-1}
+}
+@media(max-width:540px){.site-shell .products-grid{grid-template-columns:minmax(0,1fr);gap:22px}.product-card .prod-caption h3{font-size:26px}}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ html[data-motion=on] :is(.product-card,.carousel-card,.service-row) img{transition:transform .78s cubic-bezier(.18,.72,.24,1),filter .6s}
+ html[data-motion=on] :is(.product-card,.carousel-card,.service-row):is(:hover,:focus-visible) img{transform:scale(1.055);filter:brightness(1.08)}
+ html[data-motion=on] :is(.product-card,.carousel-card):hover{transform:translateY(-5px);box-shadow:0 16px 32px #10281019;border-color:#a4c4a2}
+ html[data-motion=on] .product-card:hover .product-arrow{transform:translate(2px,-2px)}
+ html[data-motion=on] :is(.prod-caption,.carousel-card-body){position:relative}
+ html[data-motion=on] :is(.prod-caption,.carousel-card-body)::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--brand-gradient);transform:scaleX(0);transform-origin:left;transition:transform .52s ease}
+ html[data-motion=on] :is(.product-card,.carousel-card):is(:hover,:focus-visible) :is(.prod-caption,.carousel-card-body)::before{transform:scaleX(1)}
+}
+.products-grid .prod-caption{position:relative;align-items:center;flex-direction:row-reverse;gap:10px}
+.products-grid .prod-caption>div{min-width:0;flex:1}
+.products-grid .prod-caption .product-arrow{position:static;flex:none}
+@media(prefers-reduced-motion:no-preference){
+ html[data-motion=on] .carousel-card.entered{animation:mr-in .58s ease backwards}
+ html[data-motion=on] .carousel-card:nth-child(3n+2){animation-delay:.07s}
+ html[data-motion=on] .carousel-card:nth-child(3n){animation-delay:.14s}
+}

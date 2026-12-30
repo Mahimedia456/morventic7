@@ -10,9 +10,9 @@ Run the included PUSH-MORVENTIC7.ps1 in PowerShell. It clones main to a new sibl
 
 ## Restore
 
-Local preview can be discarded by switching back to the previous folder. MORVENTIC7_BRAND_MOTION_V2.zip is the exact prior release. In the new Git clone run git revert --no-edit RELEASE_SHA then git push origin main. Substitute the printed release commit. This restores the prior Git state, which can differ from the previous ZIP. For an immediate Vercel restore select the prior known-good production deployment in morventic7 and roll it back. Check the public site and reconcile main. See ROLLBACK.md.
+Local preview can be discarded by switching back to the previous folder. MORVENTIC7_BRAND_GREEN_V3.zip is the exact prior release. In the new Git clone run git revert --no-edit RELEASE_SHA then git push origin main. Substitute the printed release commit. This restores the prior Git state, which can differ from the previous ZIP. For an immediate Vercel restore select the prior known-good production deployment in morventic7 and roll it back. Check the public site and reconcile main. See ROLLBACK.md.
 
-## Brand Green V3
+## Gallery V4
 
 Primary brand green: #2A8228. Gradient stops: #2E9A1C, #16760A, #0E4F0D. White labels on gradients use a translucent dark overlay for contrast. Dark photo backgrounds use a lighter accent for text readability. Header logos scale to 340px on wider desktops, and the footer logo to 420px where available. Mobile navigation adapts to the available width. All localized logos and favicons are preserved. Existing pages, services, motion controls, forms, application configuration and SMTP handler are retained.
 

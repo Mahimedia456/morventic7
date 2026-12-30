@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Stop'
-$target = Join-Path (Split-Path $PSScriptRoot -Parent) ("morventic7-green-v3-" + (Get-Date -Format "yyyyMMdd-HHmmss"))
+$target = Join-Path (Split-Path $PSScriptRoot -Parent) ("morventic7-gallery-v4-" + (Get-Date -Format "yyyyMMdd-HHmmss"))
 function Invoke-ReleaseGit {
   & git @args
   if ($LASTEXITCODE -ne 0) {throw "Git failed. Check the output above. Clone path $target"}
@@ -24,7 +24,7 @@ try {
   if ($LASTEXITCODE -ne 0) {throw 'Checks failed'}
   npm.cmd run build
   if ($LASTEXITCODE -ne 0) {throw 'Build failed'}
-  Invoke-ReleaseGit commit -m "Apply Morventic brand green palette and enlarge localized logos"
+  Invoke-ReleaseGit commit -m "Refresh product and service photography and card motion"
   $release = Invoke-ReleaseGit rev-parse HEAD
   Write-Host "Previous main $before"
   Write-Host "Release commit $release"

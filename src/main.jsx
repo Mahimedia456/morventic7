@@ -31,5 +31,5 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
  const observer = new IntersectionObserver(entries => entries.forEach(({target,isIntersecting})=>{
    if(isIntersecting){target.classList.add("entered");observer.unobserve(target)}
  }), {rootMargin:"0px 0px -4% 0px"});
- document.querySelectorAll(".product-card,.section-head,.brief,.story-content,.process-cell,.columns article,.carousel-heading,.faq-item,.service-row,.trade-pair a").forEach(el=>observer.observe(el));
+ document.querySelectorAll(".product-card,.section-head,.brief,.story-content,.process-cell,.columns article,.carousel-card,.carousel-heading,.faq-item,.service-row,.trade-pair a").forEach(el=>observer.observe(el));
 }
