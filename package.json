@@ -7,10 +7,15 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build && node scripts/render.mjs",
     "preview": "vite preview --host 127.0.0.1",
-    "check": "node scripts/check.mjs && node scripts/inquiry.test.mjs && node scripts/release-validation.test.mjs && node scripts/seo-config.test.mjs",
+    "check": "node scripts/check.mjs && node scripts/inquiry.test.mjs && node scripts/release-validation.test.mjs && node scripts/seo-config.test.mjs && node scripts/assistant.test.mjs",
     "release:check": "node scripts/release-check.mjs",
     "mail:verify": "node scripts/verify-mail.mjs",
-    "seo:check": "node scripts/seo-config.test.mjs"
+    "seo:check": "node scripts/seo-config.test.mjs",
+    "assistant:check": "node scripts/assistant.test.mjs",
+    "knowledge:generate": "node scripts/generate-knowledge.mjs",
+    "knowledge:refresh": "node scripts/generate-knowledge.mjs --refresh",
+    "knowledge:check": "node scripts/knowledge-check.mjs",
+    "prebuild": "npm run knowledge:check"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^6.0.1",

@@ -13,6 +13,7 @@ import { categoryData, copy, languages } from "./i18n";
 import { businessServices, serviceSlugs, servicesPage } from "./business";
 import { serviceLabels } from "./serviceLabels";
 import { contact, contactCopy } from "./contact";
+import { Assistant } from "./Assistant.jsx";
 export const email = contact.emails[0];
 export const secondEmail = contact.emails[1];
 export const whatsapp = contact.whatsapp;
@@ -385,6 +386,7 @@ export function Footer({ lang }) {
           <Mail />
         </a>
       </div>
+      <Assistant lang={lang} />
     </>
   );
 }

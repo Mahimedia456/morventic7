@@ -61,6 +61,14 @@ export function Legal({ ctx }) {
       ),
     ],
     [
+      l("Website-Assistent", "Website assistant", "網站助理"),
+      l(
+        "Der FAQ-Assistent gleicht Ihre Fragen mit Website-Informationen lokal in Ihrem Browser ab. Der Chatverlauf bleibt für die Dauer der geöffneten Seite im Arbeitsspeicher des Browsers und wird nicht an uns oder einen KI-Dienst übermittelt. Es wird kein Chatverlauf gespeichert. Wenn Sie einen Kontaktlink auswählen, gelten die Hinweise zu den jeweiligen Kontaktwegen. Bitte geben Sie keine vertraulichen Angaben ein.",
+        "The FAQ assistant matches questions against website information locally in your browser. The conversation remains in browser memory while the page is open and is not transmitted to us or an AI service. No chat history is stored persistently. If you follow a contact link, the information for that contact channel applies. Please do not enter confidential information.",
+        "此常見問題助理在您的瀏覽器內比對網站資訊。對話於網頁開啟期間保留於瀏覽器記憶體，不會傳送給我們或 AI 服務，也不會永久儲存聊天記錄。點選聯絡連結時適用相應聯絡方式的說明。請勿輸入機密資訊。"
+      ),
+    ],
+    [
       l("Zahlungsabwicklung und Geschäftsabschlüsse", "Payments and business transactions", "付款及商業交易"),
       l(
         "Über diese Website werden keine Zahlungsdaten abgefragt und keine Zahlungen ausgeführt. Die Zahlungsart wird im Rahmen des jeweiligen Angebots oder Vertrags vereinbart. Möglich sind PayPal, Banküberweisung sowie unter bestimmten Bedingungen Barzahlung; für internationale Kunden können weitere Vereinbarungen getroffen werden. Wenn ein Geschäft zustande kommt, können für die Zahlungsabwicklung erforderliche Rechnungs-, Transaktions- und Kontaktdaten verarbeitet und an die beteiligten Banken oder Zahlungsdienstleister übermittelt werden. Dies erfolgt zur Vertragsabwicklung und zur Erfüllung gesetzlicher Pflichten nach Art. 6 Abs. 1 lit. b und c DSGVO beziehungsweise bei Geschäftskontakten auf Grundlage berechtigter Interessen nach lit. f. Für die eigene Datenverarbeitung eines Zahlungsdienstes gelten dessen Datenschutzhinweise. Bitte übermitteln Sie keine Karten- oder Zugangsdaten über das Anfrageformular.",
